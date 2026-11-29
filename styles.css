@@ -240,8 +240,8 @@ dl.titleblock { margin: 0; }
 .phone .big { font-size: 40px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .phone .rule2 { border-top: 1px solid #1f1b16; border-bottom: 1px solid #1f1b16; height: 4px; margin: 8px 0 12px; }
 .phone .row { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(31, 27, 22, 0.12); font-variant-numeric: tabular-nums; }
-.phone .row span:first-child { color: #1f1b16; }
-.phone .row span:last-child { color: #5e554a; white-space: nowrap; }
+.phone .row > span:first-child, .phone .row > div > span:first-child { color: #1f1b16; }
+.phone .row > span:last-child { color: #5e554a; white-space: nowrap; }
 .phone .meter { height: 6px; background: #e4ddd0; border-radius: 3px; overflow: hidden; margin: 6px 0 4px; }
 .phone .meter i { display: block; height: 100%; background: #b3261e; }
 .phone .sect { margin-top: 16px; font-weight: 500; }
@@ -251,9 +251,9 @@ dl.titleblock { margin: 0; }
 
 /* OrderDesk screen: cool grey, drawn */
 .phone.od .phone-screen { background: #f4f5f7; color: #16191f; }
-.phone.od .status, .phone.od .cap, .phone.od .row span:last-child, .phone.od .tabs { color: #565d69; }
+.phone.od .status, .phone.od .cap, .phone.od .row > span:last-child, .phone.od .tabs { color: #565d69; }
 .phone.od .row { border-bottom-color: rgba(22, 25, 31, 0.12); align-items: flex-start; }
-.phone.od .row span:first-child { color: #16191f; }
+.phone.od .row > div > span:first-child, .phone.od .row > span:first-child { color: #16191f; }
 .phone.od .tabs { border-top-color: rgba(22, 25, 31, 0.12); }
 .phone.od .tabs b { color: #16191f; }
 .tag { display: inline-block; font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 4px; background: #e3e6eb; color: #2c323c; margin-top: 2px; }
