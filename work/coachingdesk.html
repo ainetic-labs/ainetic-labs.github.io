@@ -83,49 +83,123 @@
         <figcaption>Drawn in HTML and CSS for this page. Sample data, not a screenshot.</figcaption>
       </figure>
     </section>
-
+    <section class="case-sec" aria-labelledby="sum-h">
+      <div class="case-grid">
+        <h2 id="sum-h">Summary</h2>
+        <div class="prose"><p>CoachingDesk is a live SaaS product for coaching centres in Bangladesh. It keeps students, batches, fees and attendance in one place, sends SMS reminders, and lets a centre pay for its plan through bKash. The interface is in Bangla and English.</p></div>
+      </div>
+    </section>
     <section class="case-sec" aria-labelledby="p-h">
       <div class="case-grid">
         <h2 id="p-h">The problem</h2>
-        <div class="prose"><p><strong>Who it is for.</strong> Owners and staff of coaching centres in Bangladesh.</p>
-          <p>A centre runs many batches, each with its own students, schedule and fee. The records usually live in notebooks and chat messages. Fees go unchecked, attendance is hard to look back on, and parents hear about dues late or not at all.</p></div>
+        <div class="prose"><p>A centre runs many batches, each with its own students, schedule and fee. The records usually live in notebooks and chat messages. Fees go unchecked, attendance is hard to look back on, and parents hear about dues late or not at all.</p></div>
+      </div>
+    </section>
+    <section class="case-sec" aria-labelledby="who-h">
+      <div class="case-grid">
+        <h2 id="who-h">Who it is for</h2>
+        <div class="prose"><p>Owners and staff of coaching centres in Bangladesh, and through the SMS reminders, the students and parents they need to reach.</p></div>
       </div>
     </section>
     <section class="case-sec" aria-labelledby="w-h">
       <div class="case-grid">
         <h2 id="w-h">What we built</h2>
-        <div class="prose"><ul>
-            <li>Student and batch records, with fees tracked per student.</li>
-            <li>Attendance for each batch and each day.</li>
-            <li>SMS reminders for fees and attendance.</li>
-            <li>Plans for the centre itself, paid through bKash.</li>
-            <li>The whole interface in Bangla and English.</li>
-          </ul></div>
+        <div class="prose"><ul><li>Student and batch records, with fees tracked per student.</li><li>Attendance for each batch and each day.</li><li>SMS reminders for fees and attendance, and plan-expiry reminders sent by a daily scheduled job.</li><li>Plans for the centre itself, paid through bKash.</li><li>A free plan that a centre falls back to when its plan expires.</li><li>The whole interface in Bangla and English.</li></ul></div>
       </div>
     </section>
     <section class="case-sec" aria-labelledby="d-h">
-      <div class="case-grid">
-        <h2 id="d-h">Decisions worth noting</h2>
-        <div class="prose"><ul>
-            <li><strong>Bangla and English from the start.</strong> Both languages are first-class, not a later translation.</li>
-            <li><strong>Local payments.</strong> Plan payments go through bKash, a method people here already use, instead of cards alone.</li>
-            <li><strong>SMS over email.</strong> Reminders go where parents and students will see them.</li>
-          </ul></div>
+      <div class="case-stack">
+        <h2 id="d-h">Key decisions</h2>
+        <p class="intro">Four choices that shaped the product, with what each one costs.</p>
+        <div class="dcards">
+          <article class="dcard"><h3>Bangla and English from the start</h3><dl><div><dt>Decision</dt><dd>Both languages are part of the interface, not a later translation.</dd></div><div><dt>Why</dt><dd>Staff and parents read in different languages.</dd></div><div><dt>Trade-off</dt><dd>Every screen and message has two sets of text to keep correct.</dd></div></dl></article>
+          <article class="dcard"><h3>Plan payments through bKash</h3><dl><div><dt>Decision</dt><dd>A centre pays for its plan with bKash.</dd></div><div><dt>Why</dt><dd>It is a payment method people here already use.</dd></div><div><dt>Trade-off</dt><dd>Billing depends on one local provider.</dd></div></dl></article>
+          <article class="dcard"><h3>A free plan, not a lock-out</h3><dl><div><dt>Decision</dt><dd>When a centre&rsquo;s plan expires it falls back to a free plan. Nothing is deleted. Only adding students above 30 is blocked.</dd></div><div><dt>Why</dt><dd>A lapsed plan should not cost a centre its records.</dd></div><div><dt>Trade-off</dt><dd>Renewal is not forced by losing access, so the product has to earn it.</dd></div></dl></article>
+          <article class="dcard"><h3>Reminders on a daily schedule</h3><dl><div><dt>Decision</dt><dd>SMS reminders, including plan-expiry ones, are sent by a daily scheduled job.</dd></div><div><dt>Why</dt><dd>Reminders go out without anyone at the centre remembering to send them.</dd></div><div><dt>Trade-off</dt><dd>They go out once a day, not the moment something changes.</dd></div></dl></article>
+        </div>
+      </div>
+    </section>
+    <section class="case-sec" aria-labelledby="h-h">
+      <div class="case-stack">
+        <h2 id="h-h">How it was built</h2>
+        <p class="intro">CoachingDesk is a shipped product, so this shows what it covers rather than a phase list.</p>
+        <ol class="phases" aria-label="CoachingDesk capability groups, all live">
+          <li class="live"><span class="pn">01</span><span class="pt">Students and batches</span><span class="ps">Live</span></li>
+          <li class="live"><span class="pn">02</span><span class="pt">Fees</span><span class="ps">Live</span></li>
+          <li class="live"><span class="pn">03</span><span class="pt">Attendance</span><span class="ps">Live</span></li>
+          <li class="live"><span class="pn">04</span><span class="pt">SMS reminders</span><span class="ps">Live</span></li>
+          <li class="live"><span class="pn">05</span><span class="pt">Plans and bKash</span><span class="ps">Live</span></li>
+          <li class="live"><span class="pn">06</span><span class="pt">Bangla and English</span><span class="ps">Live</span></li>
+        </ol>
+        <p class="phases-key">Groups of capability, not phases. All are live.</p>
+      </div>
+    </section>
+    <section class="case-sec" aria-labelledby="sc-h">
+      <div class="case-stack">
+        <h2 id="sc-h">Screens</h2>
+        <p class="intro">Two more screens, drawn for this page.</p>
+        <figure class="preview" style="margin:0">
+          <div class="preview-row">
+            <div class="browser" role="img" aria-label="Drawn sample of the CoachingDesk attendance screen for an HSC Physics morning batch: a grid of students by day marked present or absent, with a percentage for each student.">
+              <div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">coachingdesk-omega.vercel.app</span></div>
+              <div class="app" aria-hidden="true">
+                <div class="side"><div>Dashboard</div><div>Students</div><div>Batches</div><div class="on">Attendance</div><div>Fees</div><div>SMS</div><div>Settings</div></div>
+                <div class="main">
+                  <h4>Attendance, HSC Physics morning</h4>
+                  <div class="stats"><div><small>Present today</small><b>5</b></div><div><small>Absent today</small><b>1</b></div><div><small>This month</small><b>88%</b></div></div>
+                  <table>
+                    <thead><tr><th>Student</th><th class="hide-s">21</th><th class="hide-s">22</th><th>23</th><th>24</th><th>25</th><th class="hide-s">Month</th></tr></thead>
+                    <tbody>
+                      <tr><td>Rahim Uddin</td><td class="hide-s"><span class="mk p">P</span></td><td class="hide-s"><span class="mk p">P</span></td><td><span class="mk p">P</span></td><td><span class="mk a">A</span></td><td><span class="mk p">P</span></td><td class="hide-s">92%</td></tr>
+                      <tr><td>Tanvir Hasan</td><td class="hide-s"><span class="mk p">P</span></td><td class="hide-s"><span class="mk a">A</span></td><td><span class="mk p">P</span></td><td><span class="mk p">P</span></td><td><span class="mk p">P</span></td><td class="hide-s">85%</td></tr>
+                      <tr><td>Ayesha Siddika</td><td class="hide-s"><span class="mk p">P</span></td><td class="hide-s"><span class="mk p">P</span></td><td><span class="mk p">P</span></td><td><span class="mk p">P</span></td><td><span class="mk p">P</span></td><td class="hide-s">100%</td></tr>
+                      <tr><td>Mahin Khan</td><td class="hide-s"><span class="mk a">A</span></td><td class="hide-s"><span class="mk p">P</span></td><td><span class="mk a">A</span></td><td><span class="mk p">P</span></td><td><span class="mk p">P</span></td><td class="hide-s">70%</td></tr>
+                    </tbody></table>
+                </div>
+              </div>
+            </div>
+            <div class="browser" role="img" aria-label="Drawn sample of the CoachingDesk SMS log: a table of reminders with time, recipient, message type and a status of sent, queued or failed. A note says plan-expiry reminders are sent by a daily scheduled job.">
+              <div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">coachingdesk-omega.vercel.app</span></div>
+              <div class="app" aria-hidden="true">
+                <div class="side"><div>Dashboard</div><div>Students</div><div>Batches</div><div>Attendance</div><div>Fees</div><div class="on">SMS</div><div>Settings</div></div>
+                <div class="main">
+                  <h4>SMS log</h4>
+                  <table>
+                    <thead><tr><th class="hide-s">Time</th><th>To</th><th>Message</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr><td class="hide-s">09:00</td><td>Rahim Uddin</td><td>Fee due</td><td><span class="pill paid">Sent</span></td></tr>
+                      <tr><td class="hide-s">09:00</td><td>Tanvir Hasan</td><td>Fee due</td><td><span class="pill paid">Sent</span></td></tr>
+                      <tr><td class="hide-s">10:15</td><td>Mahin Khan</td><td>Absent today</td><td><span class="pill q">Queued</span></td></tr>
+                      <tr><td class="hide-s">10:15</td><td>Sadia Akter</td><td>Absent today</td><td><span class="pill due">Failed</span></td></tr>
+                      <tr><td class="hide-s">Daily</td><td>Centre owner</td><td>Plan expires soon</td><td><span class="pill paid">Sent</span></td></tr>
+                    </tbody></table>
+                  <p class="note">Plan-expiry reminders are sent by a daily scheduled job.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Drawn in HTML and CSS for this page. Sample data, not a screenshot.</figcaption>
+        </figure>
       </div>
     </section>
     <section class="case-sec" aria-labelledby="s-h">
       <div class="case-grid">
-        <h2 id="s-h">Stack and status</h2>
-        <div class="prose"><p><strong>Stack.</strong> Next.js 15, Neon Postgres, Drizzle ORM, deployed on Vercel.</p>
-          <p><strong>Status.</strong> Live. The code is private.</p></div>
+        <h2 id="s-h">Stack</h2>
+        <div class="prose"><p>Next.js 15, Neon Postgres, Drizzle ORM, deployed on Vercel.</p></div>
       </div>
     </section>
-
-    <div class="next-case">
-      <a href="../work/hisab.html">Hisab</a>
-      <a href="../work/orderdesk.html">OrderDesk</a>
-      <a href="../index.html#contact">Start a project</a>
-    </div>
+    <section class="case-sec" aria-labelledby="c-h">
+      <div class="case-cta">
+        <h2 id="c-h">Planning something similar?</h2>
+        <p><strong>Status.</strong> Live at <a href="https://coachingdesk-omega.vercel.app" rel="noopener">coachingdesk-omega.vercel.app</a>. The code is private.</p>
+        <p>Send one email with what you are building and who it is for. We reply within one working day.</p>
+        <div class="actions"><a class="btn btn-primary" href="mailto:mfittazim22@gmail.com?subject=Project%20enquiry%20%E2%80%94%20Ainetic%20Labs%2C%20CoachingDesk">Start a project</a></div>
+      </div>
+    </section>
+    <nav class="next-case" aria-label="More case studies">
+      <a href="../work/orderdesk.html" rel="prev"><small>Previous</small><span>OrderDesk</span></a>
+      <a href="../work/hisab.html" rel="next"><small>Next</small><span>Hisab</span></a>
+    </nav>
   </div>
 </main>
 <footer class="site-footer">
@@ -139,6 +213,8 @@
       <li><a href="../work/coachingdesk.html">CoachingDesk</a></li>
       <li><a href="../work/hisab.html">Hisab</a></li>
       <li><a href="../work/orderdesk.html">OrderDesk</a></li>
+      <li><a href="../capabilities.html">Capabilities</a></li>
+      <li><a href="../capabilities.pdf">Capabilities (PDF)</a></li>
     </ul>
   </div>
 </footer>

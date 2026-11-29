@@ -79,50 +79,118 @@
         <figcaption>Drawn in HTML and CSS for this page. Sample data, not a screenshot.</figcaption>
       </figure>
     </section>
-
+    <section class="case-sec" aria-labelledby="sum-h">
+      <div class="case-grid">
+        <h2 id="sum-h">Summary</h2>
+        <div class="prose"><p>OrderDesk is an order app for people who sell on Facebook and Instagram in Bangladesh. It turns a Messenger chat into an order, books the courier and keeps the cash-on-delivery ledger. It is planned as 17 phases and is in development.</p></div>
+      </div>
+    </section>
     <section class="case-sec" aria-labelledby="p-h">
       <div class="case-grid">
         <h2 id="p-h">The problem</h2>
-        <div class="prose"><p><strong>Who it is for.</strong> Small sellers who take orders through Facebook and Instagram messages in Bangladesh.</p>
-          <p>An order starts as a chat. The seller copies a name, a phone number and an address into a notebook or a sheet, books a courier by hand, and then tries to remember which parcels still owe cash on delivery.</p></div>
+        <div class="prose"><p>An order starts as a chat. The seller copies a name, a phone number and an address into a notebook or a sheet, books a courier by hand, and then tries to remember which parcels still owe cash on delivery.</p></div>
+      </div>
+    </section>
+    <section class="case-sec" aria-labelledby="who-h">
+      <div class="case-grid">
+        <h2 id="who-h">Who it is for</h2>
+        <div class="prose"><p>Small sellers who take orders through Facebook and Instagram messages in Bangladesh. Each shop has its own account.</p></div>
       </div>
     </section>
     <section class="case-sec" aria-labelledby="w-h">
       <div class="case-grid">
         <h2 id="w-h">What we built</h2>
-        <div class="prose"><ul>
-            <li>An order list with status for each parcel.</li>
-            <li>Paste-to-fill: paste a customer's Messenger message and the order form fills itself.</li>
-            <li>Courier booking with Steadfast and Pathao.</li>
-            <li>A cash-on-delivery ledger, so you can see what is still owed.</li>
-            <li>SMS to customers.</li>
-            <li>Bangla and English.</li>
-          </ul></div>
+        <div class="prose"><ul><li>An order list with status for each parcel.</li><li>Paste-to-fill: paste a customer&rsquo;s Messenger chat and the order form fills itself.</li><li>Courier booking with Steadfast and Pathao.</li><li>A cash-on-delivery ledger, so you can see what is still owed.</li><li>SMS to customers.</li><li>Phone OTP login, one shop per account.</li><li>Bangla and English.</li></ul></div>
       </div>
     </section>
     <section class="case-sec" aria-labelledby="d-h">
-      <div class="case-grid">
-        <h2 id="d-h">Decisions worth noting</h2>
-        <div class="prose"><ul>
-            <li><strong>Start from the chat.</strong> The data already exists in the message, so the app reads it instead of asking for it again.</li>
-            <li><strong>The ledger is a first-class screen.</strong> Cash on delivery is where small sellers lose track, so it is not hidden in a report.</li>
-            <li><strong>Mobile first.</strong> Sellers work from their phones, on Android and iPhone.</li>
-          </ul></div>
+      <div class="case-stack">
+        <h2 id="d-h">Key decisions</h2>
+        <p class="intro">Four choices that shaped the product, with what each one costs.</p>
+        <div class="dcards">
+          <article class="dcard"><h3>Start from the chat</h3><dl><div><dt>Decision</dt><dd>Paste a Messenger chat and the order form fills itself.</dd></div><div><dt>Why</dt><dd>The name, number and address already exist in the message, so the app reads them instead of asking again.</dd></div><div><dt>Trade-off</dt><dd>Chats vary, so the seller checks the filled form before saving.</dd></div></dl></article>
+          <article class="dcard"><h3>Subscribe on the web</h3><dl><div><dt>Decision</dt><dd>The subscription is bought on a web page, not inside the iPhone app.</dd></div><div><dt>Why</dt><dd>App store billing rules.</dd></div><div><dt>Trade-off</dt><dd>The seller leaves the app to pay, one extra step.</dd></div></dl></article>
+          <article class="dcard"><h3>One shop per account, every row scoped</h3><dl><div><dt>Decision</dt><dd>Each account has one shop, and every data row is scoped to that shop.</dd></div><div><dt>Why</dt><dd>One seller&rsquo;s orders must never appear in another&rsquo;s.</dd></div><div><dt>Trade-off</dt><dd>One login does not run several shops.</dd></div></dl></article>
+          <article class="dcard"><h3>Phone OTP login</h3><dl><div><dt>Decision</dt><dd>Sign in with a one-time code sent to the phone number.</dd></div><div><dt>Why</dt><dd>Sellers already live on their phones, and there is no password to forget.</dd></div><div><dt>Trade-off</dt><dd>Sign-in depends on the SMS arriving.</dd></div></dl></article>
+        </div>
+      </div>
+    </section>
+    <section class="case-sec" aria-labelledby="h-h">
+      <div class="case-stack">
+        <h2 id="h-h">How it was built</h2>
+        <p class="intro">Planned as 17 phases. Shown here as ten steps, with names only.</p>
+        <ol class="phases" aria-label="OrderDesk build steps and their status">
+          <li class="done"><span class="pn">01</span><span class="pt">Setup</span><span class="ps">Done</span></li>
+          <li class="now"><span class="pn">02</span><span class="pt">Accounts</span><span class="ps">In progress</span></li>
+          <li class="next"><span class="pn">03</span><span class="pt">Entry UI</span><span class="ps">Next</span></li>
+          <li class="next"><span class="pn">04</span><span class="pt">Offline sync</span><span class="ps">Next</span></li>
+          <li class="next"><span class="pn">05</span><span class="pt">Orders</span><span class="ps">Next</span></li>
+          <li class="next"><span class="pn">06</span><span class="pt">Couriers</span><span class="ps">Next</span></li>
+          <li class="next"><span class="pn">07</span><span class="pt">COD ledger</span><span class="ps">Next</span></li>
+          <li class="next"><span class="pn">08</span><span class="pt">SMS</span><span class="ps">Next</span></li>
+          <li class="next"><span class="pn">09</span><span class="pt">Subscription</span><span class="ps">Next</span></li>
+          <li class="next"><span class="pn">10</span><span class="pt">Release</span><span class="ps">Next</span></li>
+        </ol>
+        <p class="phases-key">Status as shown on this page: the product is in development.</p>
+      </div>
+    </section>
+    <section class="case-sec" aria-labelledby="sc-h">
+      <div class="case-stack">
+        <h2 id="sc-h">Screens</h2>
+        <p class="intro">Two more screens, drawn for this page.</p>
+        <figure class="preview" style="margin:0">
+          <div class="preview-row">
+            <div class="phone od" role="img" aria-label="Drawn sample of the OrderDesk new-order screen: a pasted Messenger message above, and below it the order form already filled with name, phone, address, item and price.">
+              <div class="phone-screen" aria-hidden="true">
+                <div class="status"><span>9:41</span><span>New order</span></div>
+                <p class="cap">Pasted from Messenger</p>
+                <div class="quote">Hi, I want the blue kurti, size M. Send to House 12, Road 5, Mirpur 10, Dhaka. My number is 01700-000000.</div>
+                <p class="sect">Filled from the message</p>
+                <div class="field"><span class="cap">Name</span>Farhana Rahman</div>
+                <div class="field"><span class="cap">Phone</span>01700-000000</div>
+                <div class="field"><span class="cap">Address</span>House 12, Road 5, Mirpur 10, Dhaka</div>
+                <div class="field"><span class="cap">Item</span>Blue kurti, M</div>
+                <div class="btnd">Check and save order</div>
+              </div>
+            </div>
+            <div class="phone od" role="img" aria-label="Drawn sample of the OrderDesk courier booking screen: an order summary with cash on delivery amount, a choice between Steadfast and Pathao, and a Book button.">
+              <div class="phone-screen" aria-hidden="true">
+                <div class="status"><span>9:41</span><span>Book courier</span></div>
+                <p class="cap">Cash on delivery to collect</p>
+                <p class="big">৳2,450</p>
+                <div class="rule2" style="border-color:#16191f"></div>
+                <div class="row"><div><span>Farhana Rahman</span><br><span class="tag">Mirpur 10, Dhaka</span></div><span>1 parcel</span></div>
+                <p class="sect">Courier</p>
+                <div class="seg"><span class="on">Steadfast</span><span>Pathao</span></div>
+                <div class="field"><span class="cap">Parcel weight</span>0.5 kg</div>
+                <div class="field"><span class="cap">Collect on delivery</span>৳2,450</div>
+                <div class="btnd">Book with Steadfast</div>
+                <p class="cap" style="margin-top:12px">After booking, the order shows the courier and joins the COD ledger.</p>
+              </div>
+            </div>
+          </div>
+          <figcaption>Drawn in HTML and CSS for this page. Sample data, not a screenshot.</figcaption>
+        </figure>
       </div>
     </section>
     <section class="case-sec" aria-labelledby="s-h">
       <div class="case-grid">
-        <h2 id="s-h">Stack and status</h2>
-        <div class="prose"><p><strong>Stack.</strong> An Expo (React Native) app with a Next.js API running on Vercel.</p>
-          <p><strong>Status.</strong> In development. No public link yet, and the code is private.</p></div>
+        <h2 id="s-h">Stack</h2>
+        <div class="prose"><p>An Expo (React Native) app with a Next.js API on Vercel. Postgres (Neon) with Drizzle.</p></div>
       </div>
     </section>
-
-    <div class="next-case">
-      <a href="../work/coachingdesk.html">CoachingDesk</a>
-      <a href="../work/hisab.html">Hisab</a>
-      <a href="../index.html#contact">Start a project</a>
-    </div>
+    <section class="case-sec" aria-labelledby="c-h">
+      <div class="case-cta">
+        <h2 id="c-h">Planning something similar?</h2>
+        <p><strong>Status.</strong> In development. There is no public link yet, and the code is private.</p>
+        <p>Send one email with what you are building and who it is for. We reply within one working day.</p>
+        <div class="actions"><a class="btn btn-primary" href="mailto:mfittazim22@gmail.com?subject=Project%20enquiry%20%E2%80%94%20Ainetic%20Labs%2C%20OrderDesk">Start a project</a></div>
+      </div>
+    </section>
+    <nav class="next-case" aria-label="More case studies">
+      <a href="../work/hisab.html" rel="prev"><small>Previous</small><span>Hisab</span></a>
+      <a href="../work/coachingdesk.html" rel="next"><small>Next</small><span>CoachingDesk</span></a>
+    </nav>
   </div>
 </main>
 <footer class="site-footer">
@@ -136,6 +204,8 @@
       <li><a href="../work/coachingdesk.html">CoachingDesk</a></li>
       <li><a href="../work/hisab.html">Hisab</a></li>
       <li><a href="../work/orderdesk.html">OrderDesk</a></li>
+      <li><a href="../capabilities.html">Capabilities</a></li>
+      <li><a href="../capabilities.pdf">Capabilities (PDF)</a></li>
     </ul>
   </div>
 </footer>

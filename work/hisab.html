@@ -101,54 +101,127 @@
         <figcaption>Drawn in HTML and CSS for this page. Sample data, not a screenshot.</figcaption>
       </figure>
     </section>
-
+    <section class="case-sec" aria-labelledby="sum-h">
+      <div class="case-grid">
+        <h2 id="sum-h">Summary</h2>
+        <div class="prose"><p>Hisab is an expense and savings app for Android and iPhone, built offline first. Each day it works out one number, how much is safe to spend today, and keeps all data on the phone. It was planned as 13 phases, with a written plan covering 38 scenarios before any code, and it is now in testing.</p></div>
+      </div>
+    </section>
     <section class="case-sec" aria-labelledby="p-h">
       <div class="case-grid">
         <h2 id="p-h">The problem</h2>
-        <div class="prose"><p><strong>Who it is for.</strong> People in Bangladesh who want to know where their money goes, on Android or iPhone.</p>
-          <p>Most expense apps assume a calendar month, a bank account and an always-on connection. Money here often arrives on salary day, moves through bKash and Nagad, and is lent to friends as dhar. Big costs like Eid and Qurbani come once a year and need saving for.</p></div>
+        <div class="prose"><p>Most expense apps assume a calendar month, a bank account and an always-on connection. Money here often arrives on salary day, moves through bKash and Nagad, and is lent to friends as dhar. Big costs like Eid and Qurbani come once a year and need saving for.</p></div>
+      </div>
+    </section>
+    <section class="case-sec" aria-labelledby="who-h">
+      <div class="case-grid">
+        <h2 id="who-h">Who it is for</h2>
+        <div class="prose"><p>People in Bangladesh who want to know where their money goes, on Android or iPhone.</p></div>
       </div>
     </section>
     <section class="case-sec" aria-labelledby="w-h">
       <div class="case-grid">
         <h2 id="w-h">What we built</h2>
-        <div class="prose"><ul>
-            <li>A daily &ldquo;safe to spend today&rdquo; number, the main thing you see.</li>
-            <li>Budgets that follow your own month start, for example salary day.</li>
-            <li>Savings goals, including Eid and Qurbani funds.</li>
-            <li>Recurring bills, EMI and DPS.</li>
-            <li>Dhar (loans), plus split and shared bills.</li>
-            <li>bKash and Nagad wallets.</li>
-            <li>English and Bangla, with Bangla digits.</li>
-            <li>Backups to a file, and a PIN or fingerprint lock.</li>
-          </ul></div>
+        <div class="prose"><ul><li>A daily &ldquo;safe to spend today&rdquo; number, the main thing you see.</li><li>Budgets that follow your own month start, for example salary day.</li><li>Savings goals, including Eid and Qurbani funds.</li><li>Recurring bills, EMI and DPS, reserved in advance.</li><li>Dhar (loans), plus split and shared bills.</li><li>bKash and Nagad wallets.</li><li>English and Bangla, with Bangla digits.</li><li>Backups to a file, and a PIN or fingerprint lock.</li></ul></div>
       </div>
     </section>
     <section class="case-sec" aria-labelledby="d-h">
-      <div class="case-grid">
-        <h2 id="d-h">Decisions worth noting</h2>
-        <div class="prose"><ul>
-            <li><strong>No account, no server.</strong> Everything is stored on the phone. Nothing about your money leaves it.</li>
-            <li><strong>Offline first.</strong> The app does not need a connection to do its job.</li>
-            <li><strong>One number first.</strong> The home screen answers a single question before it shows any chart.</li>
-            <li><strong>Your month, not the calendar's.</strong> The budget period starts where your income does.</li>
-            <li><strong>A ledger look.</strong> The design follows a &ldquo;hisab khata&rdquo; direction, the paper account book, including a double rule under totals.</li>
-          </ul></div>
+      <div class="case-stack">
+        <h2 id="d-h">Key decisions</h2>
+        <p class="intro">Five choices that shaped the app, with what each one costs.</p>
+        <div class="dcards">
+          <article class="dcard"><h3>Offline only</h3><dl><div><dt>Decision</dt><dd>No server and no account. Data stays on the phone. A backup is a file the user saves to Drive or Telegram. Restore checks the file and makes a safety copy first.</dd></div><div><dt>Why</dt><dd>Money records are private, and the app should work with no connection.</dd></div><div><dt>Trade-off</dt><dd>There is no sync between phones, and a backup only exists if the user saves one.</dd></div></dl></article>
+          <article class="dcard"><h3>One number for the day</h3><dl><div><dt>Decision</dt><dd>Safe to spend today = (budget &minus; spent &minus; savings target &minus; upcoming bills) &divide; days left. It stays stable through the day. Overspend shows as &ldquo;৳X over&rdquo;, never as a negative.</dd></div><div><dt>Why</dt><dd>The home screen answers one question first, and a number that moves with every entry is hard to trust.</dd></div><div><dt>Trade-off</dt><dd>It spreads what is left evenly across the days, so it does not plan for a known big day.</dd></div></dl></article>
+          <article class="dcard"><h3>Whole poisha, your own month</h3><dl><div><dt>Decision</dt><dd>Money is stored as whole poisha integers. A month can start on salary day.</dd></div><div><dt>Why</dt><dd>Integers avoid rounding errors, and the budget should start where income does.</dd></div><div><dt>Trade-off</dt><dd>The app always has to say which period it is showing, since it differs from the calendar.</dd></div></dl></article>
+          <article class="dcard"><h3>A ledger look</h3><dl><div><dt>Decision</dt><dd>The design follows a &ldquo;hisab khata&rdquo; ledger: warm paper, red only when over budget, a double rule under totals.</dd></div><div><dt>Why</dt><dd>It is the paper account book people already know, and red stays a signal because it is rare.</dd></div><div><dt>Trade-off</dt><dd>A quiet, fixed look leaves out colourful charts and decoration.</dd></div></dl></article>
+          <article class="dcard"><h3>Only spending counts as spending</h3><dl><div><dt>Decision</dt><dd>Transfers, savings and loans (dhar) are never counted as spending. Recurring bills, EMI and DPS are reserved in advance without double counting.</dd></div><div><dt>Why</dt><dd>Moving money between wallets or lending it is not spending, and known bills should already be in the daily number.</dd></div><div><dt>Trade-off</dt><dd>More rules to get right, which is why the plan covered 38 scenarios before code.</dd></div></dl></article>
+        </div>
+      </div>
+    </section>
+    <section class="case-sec" aria-labelledby="h-h">
+      <div class="case-stack">
+        <h2 id="h-h">How it was built</h2>
+        <p class="intro">Thirteen phases, each tested and shown working before the next one started. Names only.</p>
+        <ol class="phases" aria-label="Hisab build phases and their status">
+          <li class="done"><span class="pn">01</span><span class="pt">Setup</span><span class="ps">Done</span></li>
+          <li class="done"><span class="pn">02</span><span class="pt">Data</span><span class="ps">Done</span></li>
+          <li class="done"><span class="pn">03</span><span class="pt">Seed</span><span class="ps">Done</span></li>
+          <li class="done"><span class="pn">04</span><span class="pt">Entry UI</span><span class="ps">Done</span></li>
+          <li class="done"><span class="pn">05</span><span class="pt">Budget engine</span><span class="ps">Done</span></li>
+          <li class="done"><span class="pn">06</span><span class="pt">Today and Month</span><span class="ps">Done</span></li>
+          <li class="done"><span class="pn">07</span><span class="pt">Savings and Recurring</span><span class="ps">Done</span></li>
+          <li class="done"><span class="pn">08</span><span class="pt">Year</span><span class="ps">Done</span></li>
+          <li class="done"><span class="pn">09</span><span class="pt">Advanced money</span><span class="ps">Done</span></li>
+          <li class="done"><span class="pn">10</span><span class="pt">Advanced UI</span><span class="ps">Done</span></li>
+          <li class="done"><span class="pn">11</span><span class="pt">Backup and Lock</span><span class="ps">Done</span></li>
+          <li class="done"><span class="pn">12</span><span class="pt">Design pass</span><span class="ps">Done</span></li>
+          <li class="now"><span class="pn">13</span><span class="pt">Polish</span><span class="ps">In progress</span></li>
+        </ol>
+        <p class="phases-key">Status as shown on this page: the app is in testing.</p>
+      </div>
+    </section>
+    <section class="case-sec" aria-labelledby="sc-h">
+      <div class="case-stack">
+        <h2 id="sc-h">Screens</h2>
+        <p class="intro">Two more screens, drawn for this page.</p>
+        <figure class="preview" style="margin:0">
+          <div class="preview-row">
+            <div class="phone" role="img" aria-label="Drawn sample of the Hisab month screen: a calendar heatmap from 25 November, each day shaded by how much was spent, with one day in red for going over budget.">
+              <div class="phone-screen" aria-hidden="true">
+                <div class="status"><span>9:41</span><span>Month from 25 Nov</span></div>
+                <p class="cap">Spent so far</p>
+                <p class="big">৳6,840</p>
+                <div class="rule2"></div>
+                <div class="cal"><b>S</b><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i class="l2">25</i><i class="l1">26</i><i class="l3">27</i><i class="over">28</i><i class="l2">29</i><i class="l1">30</i><i class="l3 td">1</i><i class="f">2</i><i class="f">3</i><i class="f">4</i><i class="f">5</i><i class="f">6</i><i class="f">7</i><i class="f">8</i><i class="f">9</i><i class="f">10</i><i class="f">11</i><i class="f">12</i><i class="f">13</i><i class="f">14</i><i class="f">15</i><i class="f">16</i><i class="f">17</i><i class="f">18</i><i class="f">19</i><i class="f">20</i><i class="f">21</i><i class="f">22</i><i class="f">23</i><i class="f">24</i></div>
+                <div class="legend"><span>Less</span><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span><i class="over"></i><span>Over</span></div>
+                <div class="row" style="margin-top:12px"><span>28 Nov</span><span class="red">৳240 over</span></div>
+                <div class="row"><span>Days to go</span><span>24</span></div>
+                <div class="tabs"><span>Today</span><b>Month</b><span>Goals</span><span>Bills</span></div>
+              </div>
+            </div>
+            <div class="phone" role="img" aria-label="Drawn sample of a Hisab savings goal card: an Eid fund at 12,000 of 20,000 taka, with a monthly amount set aside and recent deposits.">
+              <div class="phone-screen" aria-hidden="true">
+                <div class="status"><span>9:41</span><span>Goals</span></div>
+                <p class="cap">Set aside each month</p>
+                <p class="big">৳2,000</p>
+                <div class="rule2"></div>
+                <div class="goal">
+                  <p class="sect" style="margin-top:0">Eid fund</p>
+                  <p class="big">৳12,000</p>
+                  <div class="meter ink"><i style="width:60%"></i></div>
+                  <div class="row" style="border:0;padding-top:0"><span class="cap">of ৳20,000</span><span>60%</span></div>
+                </div>
+                <p class="sect">Recent deposits</p>
+                <div class="row"><span>1 Dec</span><span>৳2,000</span></div>
+                <div class="row"><span>1 Nov</span><span>৳2,000</span></div>
+                <div class="row"><span>Bonus</span><span>৳3,000</span></div>
+                <p class="cap" style="margin-top:12px">Counts as saving. Never as spending.</p>
+                <div class="tabs"><span>Today</span><span>Month</span><b>Goals</b><span>Bills</span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Drawn in HTML and CSS for this page. Sample data, not a screenshot.</figcaption>
+        </figure>
       </div>
     </section>
     <section class="case-sec" aria-labelledby="s-h">
       <div class="case-grid">
-        <h2 id="s-h">Stack and status</h2>
-        <div class="prose"><p><strong>Stack.</strong> Expo (React Native) with SQLite on the device.</p>
-          <p><strong>Status.</strong> In testing. No public link yet, and the code is private.</p></div>
+        <h2 id="s-h">Stack</h2>
+        <div class="prose"><p>Expo (React Native) with SQLite on the device.</p></div>
       </div>
     </section>
-
-    <div class="next-case">
-      <a href="../work/coachingdesk.html">CoachingDesk</a>
-      <a href="../work/orderdesk.html">OrderDesk</a>
-      <a href="../index.html#contact">Start a project</a>
-    </div>
+    <section class="case-sec" aria-labelledby="c-h">
+      <div class="case-cta">
+        <h2 id="c-h">Planning something similar?</h2>
+        <p><strong>Status.</strong> In testing. There is no public link yet, and the code is private.</p>
+        <p>Send one email with what you are building and who it is for. We reply within one working day.</p>
+        <div class="actions"><a class="btn btn-primary" href="mailto:mfittazim22@gmail.com?subject=Project%20enquiry%20%E2%80%94%20Ainetic%20Labs%2C%20Hisab">Start a project</a></div>
+      </div>
+    </section>
+    <nav class="next-case" aria-label="More case studies">
+      <a href="../work/coachingdesk.html" rel="prev"><small>Previous</small><span>CoachingDesk</span></a>
+      <a href="../work/orderdesk.html" rel="next"><small>Next</small><span>OrderDesk</span></a>
+    </nav>
   </div>
 </main>
 <footer class="site-footer">
@@ -162,6 +235,8 @@
       <li><a href="../work/coachingdesk.html">CoachingDesk</a></li>
       <li><a href="../work/hisab.html">Hisab</a></li>
       <li><a href="../work/orderdesk.html">OrderDesk</a></li>
+      <li><a href="../capabilities.html">Capabilities</a></li>
+      <li><a href="../capabilities.pdf">Capabilities (PDF)</a></li>
     </ul>
   </div>
 </footer>
