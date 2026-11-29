@@ -43,9 +43,9 @@ The hero band is ink `#0b1220` in both themes. Hairlines and grid lines are mixe
 
 ## Contact (keep reachable)
 - "Start a project" sits in the header of every page, including on mobile.
-- The contact section has a mailto with the subject "Project enquiry — Ainetic Labs", a Copy email button, the LinkedIn page and "We reply within one working day".
-- Every footer has the email, the response line and LinkedIn.
-- Email: mfittazim22@gmail.com. LinkedIn: https://www.linkedin.com/company/110194834/
+- The contact section has a mailto with the subject "Project enquiry — Ainetic Labs", a Copy email button, the LinkedIn and Facebook pages and "We reply within one working day".
+- Every footer has the email, the response line, LinkedIn and Facebook.
+- Email: aineticlabs@gmail.com. LinkedIn: https://www.linkedin.com/company/ainetic-labs/. Facebook: https://www.facebook.com/profile.php?id=61582511668714
 
 ## Workflow
 - Check with a local static server, then check every internal link and anchor and run a 360/390px overflow check. Take one browser look before pushing.
