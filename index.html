@@ -80,17 +80,23 @@
         </div>
         <p class="hero-note">Based in Bangladesh. Remote. Fixed-scope packages.</p>
       </div>
-      <figure class="sheet" role="img" aria-label="Example phase plan. A plan document, then three build phases, then launch and handoff. Each phase is tested before the next one starts.">
+      <figure class="sheet" role="img" aria-label="Example phase plan over eight weeks. A plan document is agreed first, then three build phases, then launch and handoff. Each phase is tested and shown working before the next one starts.">
         <div class="sheet-body" aria-hidden="true">
           <div class="sheet-head"><span>Phase plan</span><span>Example, not a quote</span></div>
-          <ol class="plan">
-            <li><span class="lab"><b>00</b>Plan doc</span><span class="track"><span class="bar" style="grid-column:1 / 3;--i:0"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></span></span></li>
-            <li><span class="lab"><b>01</b>Core flow</span><span class="track"><span class="bar" style="grid-column:2 / 4;--i:1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></span></span></li>
-            <li><span class="lab"><b>02</b>Main features</span><span class="track"><span class="bar" style="grid-column:3 / 5;--i:2"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></span></span></li>
-            <li><span class="lab"><b>03</b>Edge cases</span><span class="track"><span class="bar now" style="grid-column:4 / 6;--i:3"></span></span></li>
-            <li><span class="lab"><b>04</b>Launch, handoff</span><span class="track"><span class="bar next" style="grid-column:5 / 7;--i:4"></span></span></li>
-          </ol>
-          <div class="plan"><div class="gate" style="margin-left:calc(6.5rem + 12px)"><span>Each phase is tested and shown working before the next starts</span></div></div>
+          <div class="plan-wrap">
+            <div class="cols"></div>
+            <div class="today"><i>Today</i></div>
+            <ol class="plan">
+              <li class="axis"><span class="lab"></span><span class="ticks"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span></span></li>
+              <li><span class="lab"><b>00</b>Plan doc</span><span class="track"><span class="bar" style="grid-column:1 / 4;--i:0"><b class="call">Plan agreed</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></span></span></li>
+              <li><span class="lab"><b>01</b>Core flow</span><span class="track"><span class="bar" style="grid-column:2 / 5;--i:1"><b class="call">Shown working</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></span></span></li>
+              <li><span class="lab"><b>02</b>Main features</span><span class="track"><span class="bar" style="grid-column:3 / 6;--i:2"><b class="call">Tested on device</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></span></span></li>
+              <li><span class="lab"><b>03</b>Edge cases</span><span class="track"><span class="bar now" style="grid-column:5 / 8;--i:3"><i></i></span></span></li>
+              <li><span class="lab"><b>04</b>Launch, handoff</span><span class="track"><span class="bar next" style="grid-column:7 / 9;--i:4"></span></span></li>
+            </ol>
+          </div>
+          <div class="dim"></div>
+          <p class="dim-text">Each phase is tested and shown working before the next one starts</p>
         </div>
         <dl class="titleblock" aria-hidden="true">
           <div><dt>Sheet</dt><dd>Phase plan</dd></div>
@@ -103,7 +109,7 @@
 
   <section class="section" id="what" aria-labelledby="what-h">
     <div class="wrap split">
-      <div class="section-head" style="margin:0">
+      <div class="section-head sticky" style="margin:0">
         <h2 id="what-h">One team from the first call to launch</h2>
         <p>We start with the problem, not the tech. Then we plan the scope, design the screens, build the full stack and ship it. You talk to the people who write the code.</p>
       </div>
@@ -137,10 +143,28 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="work-h">Selected work</h2>
-        <p>Three products, each described honestly: what problem it solves, what we built, and where it stands today. The code is private.</p>
+        <p>Three products we designed and built end to end. The code is private, so each case study shows a drawn preview.</p>
       </div>
       <div class="cards">
       <article class="card">
+        <div class="thumb thumb-coachingdesk" aria-hidden="true"><div class="browser" role="img" aria-label="Drawn sample of the CoachingDesk fees screen: stats for students, fees due and attendance, and a table of students with batch and fee status.">
+          <div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">coachingdesk-omega.vercel.app</span></div>
+          <div class="app" aria-hidden="true">
+            <div class="side"><div>Dashboard</div><div>Students</div><div>Batches</div><div>Attendance</div><div class="on">Fees</div><div>SMS</div><div>Settings</div></div>
+            <div class="main">
+              <h4>Fees, November</h4>
+              <div class="stats"><div><small>Students</small><b>214</b></div><div><small>Fees due</small><b>৳48,500</b></div><div><small>Present today</small><b>91%</b></div></div>
+              <div class="table-scroll"><table>
+                <thead><tr><th>Student</th><th class="hide-s">Batch</th><th>Due</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Rahim Uddin</td><td class="hide-s">HSC Physics, morning</td><td>৳2,000</td><td><span class="pill due">Due</span></td></tr>
+                  <tr><td>Nusrat Jahan</td><td class="hide-s">SSC Math, evening</td><td>৳1,500</td><td><span class="pill paid">Paid</span></td></tr>
+                  <tr><td>Tanvir Hasan</td><td class="hide-s">HSC Chemistry, morning</td><td>৳2,000</td><td><span class="pill due">Due</span></td></tr>
+                  <tr><td>Sadia Akter</td><td class="hide-s">SSC English, evening</td><td>৳1,200</td><td><span class="pill paid">Paid</span></td></tr>
+                </tbody></table></div>
+            </div>
+          </div>
+        </div></div>
         <div class="card-body">
           <h3><a href="work/coachingdesk.html">CoachingDesk</a></h3>
           <p>Software for coaching centres in Bangladesh. Students, batches, fees, attendance and SMS reminders, in Bangla and English.</p>
@@ -153,6 +177,25 @@
         </dl>
       </article>
       <article class="card">
+        <div class="thumb thumb-hisab" aria-hidden="true"><div class="phone" role="img" aria-label="Drawn sample of the Hisab home screen in English: Safe to spend today, 757 taka, with a budget meter and recent spending.">
+            <div class="phone-screen" aria-hidden="true">
+              <div class="status"><span>9:41</span><span>Month from 25 Nov</span></div>
+              <p class="cap">Safe to spend today</p>
+              <p class="big">৳757</p>
+              <div class="rule2"></div>
+              <div class="row"><span>Left this month</span><span>৳18,168</span></div>
+              <div class="row"><span>Days to go</span><span>24</span></div>
+              <p class="sect">Food</p>
+              <div class="meter"><i style="width:71%"></i></div>
+              <div class="row" style="border:0;padding-top:0"><span class="cap">৳6,390 of ৳9,000</span><span>71%</span></div>
+              <p class="sect">Today</p>
+              <div class="row"><span>Lunch</span><span>৳180</span></div>
+              <div class="row"><span>Rickshaw</span><span>৳60</span></div>
+              <div class="row"><span>bKash, mobile top-up</span><span>৳100</span></div>
+              <div class="tabs"><b>Today</b><span>Budgets</span><span>Goals</span><span>Bills</span></div>
+            </div>
+          </div>
+          </div>
         <div class="card-body">
           <h3><a href="work/hisab.html">Hisab</a></h3>
           <p>An offline-first expense and savings app. It shows one number each morning: what is safe to spend today.</p>
@@ -165,6 +208,20 @@
         </dl>
       </article>
       <article class="card">
+        <div class="thumb thumb-orderdesk" aria-hidden="true"><div class="phone od" role="img" aria-label="Drawn sample of the OrderDesk orders screen: a list of orders with customer, courier and cash on delivery amounts.">
+          <div class="phone-screen" aria-hidden="true">
+            <div class="status"><span>9:41</span><span>Today</span></div>
+            <p class="cap">Cash on delivery to collect</p>
+            <p class="big">৳14,350</p>
+            <div class="rule2" style="border-color:#16191f"></div>
+            <div class="row"><div><span>Farhana Rahman</span><br><span class="tag">Steadfast</span> <span class="tag cod">COD</span></div><span>৳2,450</span></div>
+            <div class="row"><div><span>Imran Hossain</span><br><span class="tag">Pathao</span> <span class="tag cod">COD</span></div><span>৳1,800</span></div>
+            <div class="row"><div><span>Mim Chowdhury</span><br><span class="tag">Steadfast</span> <span class="tag ok">Delivered</span></div><span>৳3,100</span></div>
+            <div class="row"><div><span>Shuvo Das</span><br><span class="tag">Not booked</span></div><span>৳1,250</span></div>
+            <div class="row"><div><span>Lamia Sultana</span><br><span class="tag">Pathao</span> <span class="tag cod">COD</span></div><span>৳5,750</span></div>
+            <div class="tabs"><b>Orders</b><span>Paste</span><span>Ledger</span><span>SMS</span></div>
+          </div>
+        </div></div>
         <div class="card-body">
           <h3><a href="work/orderdesk.html">OrderDesk</a></h3>
           <p>Order management for Facebook and Instagram sellers. Paste a Messenger chat, book the courier, track cash on delivery.</p>
@@ -180,9 +237,23 @@
     </div>
   </section>
 
+  <section class="section" id="engagements" aria-labelledby="eng-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="eng-h">Engagements</h2>
+        <p>Three fixed-scope packages. You know what is in scope before work starts, and you can begin with the smallest one.</p>
+      </div>
+      <div class="pkgs">
+        <article class="pkg"><p class="mono small">Package 01 / 1 to 2 weeks</p><h3>Product plan</h3><p>For an idea that needs to become something buildable.</p><p class="get"><strong>You get:</strong> a plan doc, every scenario written down, a phased roadmap and an estimate.</p><a class="more" href="mailto:mfittazim22@gmail.com?subject=Project%20enquiry%20%E2%80%94%20Ainetic%20Labs%2C%20Product%20plan">Start a project</a></article>
+        <article class="pkg"><p class="mono small">Package 02 / Phased</p><h3>MVP build</h3><p>For a plan that is ready to be built.</p><p class="get"><strong>You get:</strong> a phased build, each phase tested, ending in a launchable first version in your repo.</p><a class="more" href="mailto:mfittazim22@gmail.com?subject=Project%20enquiry%20%E2%80%94%20Ainetic%20Labs%2C%20MVP%20build">Start a project</a></article>
+        <article class="pkg"><p class="mono small">Package 03 / Monthly</p><h3>Ongoing product team</h3><p>For a product that is live and keeps growing.</p><p class="get"><strong>You get:</strong> monthly phases on your existing product, planned, built and tested the same way.</p><a class="more" href="mailto:mfittazim22@gmail.com?subject=Project%20enquiry%20%E2%80%94%20Ainetic%20Labs%2C%20Ongoing%20product%20team">Start a project</a></article>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="about" aria-labelledby="about-h">
     <div class="wrap split">
-      <div class="section-head" style="margin:0">
+      <div class="section-head sticky" style="margin:0">
         <h2 id="about-h">A studio built from project work</h2>
       </div>
       <div class="prose">
@@ -201,7 +272,7 @@
 
   <section class="section" id="contact" aria-labelledby="contact-h">
     <div class="wrap split">
-      <div class="section-head" style="margin:0">
+      <div class="section-head sticky" style="margin:0">
         <h2 id="contact-h">Start a project</h2>
         <p>Send one email. We reply within one working day. If it looks like a fit, we set up a discovery call.</p>
       </div>

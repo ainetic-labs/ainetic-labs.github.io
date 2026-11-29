@@ -186,7 +186,7 @@ dl.titleblock { margin: 0; }
 .card h3 a::after { content: ""; position: absolute; inset: 0; }
 .card { position: relative; transition: border-color 0.15s ease-out, background-color 0.15s ease-out; }
 .card:hover { border-color: var(--text-2); }
-.card p { color: var(--text-2); font-size: 0.9375rem; }
+.card-body p { color: var(--text-2); font-size: 0.9375rem; }
 .card .more { font-size: 0.9375rem; color: var(--accent-ink); font-weight: 500; }
 .card .titleblock { grid-template-columns: 1fr 1fr; }
 .card .titleblock > div:nth-child(3) { border-left: 0; }
@@ -372,3 +372,81 @@ dl.titleblock { margin: 0; }
 }
 @media (min-width: 760px) { .head-actions { margin-left: 24px; order: 3; } .nav { margin-left: auto; } .nav-toggle { display: none !important; } }
 @media (max-width: 759px) { .site-header .wrap { gap: 8px; } .js .nav-toggle { width: 40px; padding: 0; justify-content: center; } html:not(.js) .nav-toggle { display: none; } .head-cta { padding: 0 12px; } }
+
+/* ===== v2 ===== */
+.brand, .head-cta { white-space: nowrap; }
+.section { padding: 56px 0; }
+.sheet { --labw: 5.75rem; }
+.sheet-body { padding: 16px; }
+.plan-wrap { position: relative; }
+.plan { gap: 8px; position: relative; }
+.plan li { grid-template-columns: var(--labw) 1fr; min-height: 36px; }
+.plan .lab { font-size: 0.8125rem; }
+.track { grid-template-columns: repeat(8, 1fr); height: 32px; align-items: center; }
+.track > * { grid-row: 1; }
+.bar { height: 28px; padding-inline: 6px; }
+.bar.now { background: var(--raised); border-color: var(--accent); position: relative; overflow: hidden; justify-content: flex-start; }
+.bar.now i { position: absolute; inset: 0 auto 0 0; width: 50%; background: var(--accent); transform-origin: left center; }
+.call { font-size: 0.75rem; line-height: 1.2; color: var(--text-2); padding-left: 8px; white-space: nowrap; overflow: hidden; display: none; }
+.axis { min-height: 20px; }
+.ticks { display: grid; grid-template-columns: repeat(8, 1fr); font-family: var(--mono); font-size: 0.6875rem; color: var(--muted); }
+.ticks span { border-left: 1px solid var(--hair); padding-left: 3px; line-height: 20px; }
+.cols { position: absolute; top: 0; bottom: 0; left: calc(var(--labw) + 12px); right: 0; pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, var(--hair) 0 1px, transparent 1px calc(100% / 8)); opacity: 0.55; }
+.today { position: absolute; top: 20px; bottom: 0; left: calc(var(--labw) + 12px); right: 0; pointer-events: none; transform: translateX(-31%); z-index: 2; border-right: 1px solid var(--text); }
+.today i { position: absolute; right: 0; bottom: -24px; transform: translateX(50%); background: var(--text); color: var(--bg); font: 500 0.6875rem/16px var(--mono); padding: 0 6px; border-radius: 3px; font-style: normal; }
+.dim { position: relative; height: 1px; background: var(--muted); margin: 40px 0 0 calc(var(--labw) + 12px); }
+.dim::before, .dim::after { content: ""; position: absolute; top: -4px; width: 1px; height: 9px; background: var(--muted); }
+.dim::before { left: 0; } .dim::after { right: 0; }
+.dim-text { margin: 8px 0 0 calc(var(--labw) + 12px); font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; color: var(--muted); }
+.plan-wrap .plan + * { }
+
+@media (prefers-reduced-motion: no-preference) {
+  .today { animation: sweep 1.8s cubic-bezier(0.3, 0.7, 0.2, 1) 1.4s both; }
+  @keyframes sweep { 0% { transform: translateX(-100%); opacity: 0; } 8% { opacity: 1; } 100% { transform: translateX(-31%); opacity: 1; } }
+  .bar.now i { animation: fillgrow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 1s both; }
+  @keyframes fillgrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* Work card thumbnails: the drawn previews, scaled down */
+.thumb { height: 232px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; padding-top: 24px;
+  background-color: var(--raised); border-bottom: 1px solid var(--hair);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
+.thumb .phone { flex: none; transform: scale(0.8); transform-origin: top center; box-shadow: none; }
+.thumb .browser { flex: none; width: 640px; max-width: none; transform: scale(0.5); transform-origin: top center; box-shadow: none; }
+.thumb .browser .app { grid-template-columns: 148px 1fr; }
+.thumb .browser .side { display: block; }
+.thumb .browser .hide-s { display: table-cell; }
+
+/* Engagements */
+.pkgs { display: grid; gap: 24px; }
+.pkg { background: var(--card); border: 1px solid var(--hair); border-top: 1px solid var(--text-2); border-radius: 12px; padding: 24px; display: grid; gap: 12px; align-content: start; }
+.pkg p { color: var(--text-2); font-size: 0.9375rem; }
+.pkg .small { color: var(--muted); }
+.pkg .get { padding-top: 12px; border-top: 1px solid var(--hair); }
+.pkg .get strong { color: var(--text); font-weight: 500; }
+.pkg .more { font-weight: 500; font-size: 0.9375rem; width: fit-content; }
+
+@media (min-width: 480px) { .call { display: block; } .sheet { --labw: 6.5rem; } }
+@media (min-width: 640px) {
+  .pkgs { grid-template-columns: 1fr; }
+  .thumb .browser { transform: scale(0.42); }
+}
+@media (min-width: 900px) {
+  .hero .wrap { grid-template-columns: 4fr 5fr; gap: 56px; }
+  .hero { padding: 72px 0 80px; }
+  .sheet { --labw: 7.5rem; }
+  .sheet-body { padding: 24px; }
+  .track { height: 36px; } .bar { height: 32px; }
+  .plan li { min-height: 40px; }
+  .section { padding: 80px 0; }
+  .pkgs { grid-template-columns: repeat(3, 1fr); }
+  .sticky { position: sticky; top: 96px; align-self: start; }
+  .thumb .browser { transform: scale(0.5); }
+}
+@media (min-width: 640px) and (max-width: 899px) { .cards { grid-template-columns: 1fr 1fr; } }
+.bar { justify-content: space-between; }
+.bar .call { font-weight: 400; font-size: 0.75rem; padding: 0; color: var(--text); display: none; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 560px) { .bar .call { display: block; } }
+.bar:not(.now) { justify-content: flex-end; }
+@media (min-width: 560px) { .bar:not(.now):not(.next) { justify-content: space-between; } }
