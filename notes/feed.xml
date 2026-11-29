@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Ainetic Labs notes</title>
+<link>https://ainetic-labs.github.io/notes/index.html</link>
+<atom:link href="https://ainetic-labs.github.io/notes/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Short write-ups from real product work.</description>
+<language>en</language>
+<lastBuildDate>Sun, 29 Nov 2026 09:00:00 GMT</lastBuildDate>
+<item>
+<title>How we split work between AI models to keep cost down</title>
+<link>https://ainetic-labs.github.io/notes/ai-models-by-task.html</link>
+<guid isPermaLink="true">https://ainetic-labs.github.io/notes/ai-models-by-task.html</guid>
+<pubDate>Sun, 29 Nov 2026 09:00:00 GMT</pubDate>
+<description>How we assign AI coding models by task: the strongest for core logic, a mid-size model for screens, the smallest for mechanical work. Plus the habits that keep sessions short and a human in the loop.</description>
+</item>
+<item>
+<title>Building an offline-first money app for Bangladesh</title>
+<link>https://ainetic-labs.github.io/notes/offline-first-money-app.html</link>
+<guid isPermaLink="true">https://ainetic-labs.github.io/notes/offline-first-money-app.html</guid>
+<pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+<description>The decisions behind Hisab, an offline expense app for Bangladesh: no server or account, money as whole poisha, one daily safe-to-spend number, file backups and Bangla digits.</description>
+</item>
+<item>
+<title>Why we plan every scenario before writing code</title>
+<link>https://ainetic-labs.github.io/notes/plan-every-scenario.html</link>
+<guid isPermaLink="true">https://ainetic-labs.github.io/notes/plan-every-scenario.html</guid>
+<pubDate>Fri, 27 Nov 2026 09:00:00 GMT</pubDate>
+<description>Before building Hisab, an offline expense app, we listed 38 scenarios and mapped each to a phase and a test. How that plan reduces surprises and keeps estimates honest.</description>
+</item>
+</channel>
+</rss>

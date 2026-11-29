@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- Design rules adapted from unslop by Damir Sokolovsky (@heydamir), CC BY 4.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building an offline-first money app for Bangladesh. Notes. Ainetic Labs</title>
+<meta name="description" content="The decisions behind Hisab, an offline expense app for Bangladesh: no server or account, money as whole poisha, one daily safe-to-spend number, file backups and Bangla digits.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1015" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ainetic-labs.github.io/notes/offline-first-money-app.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Ainetic Labs notes" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ainetic Labs">
+<meta property="og:title" content="Building an offline-first money app for Bangladesh. Notes. Ainetic Labs">
+<meta property="og:description" content="The decisions behind Hisab, an offline expense app for Bangladesh: no server or account, money as whole poisha, one daily safe-to-spend number, file backups and Bangla digits.">
+<meta property="og:url" content="https://ainetic-labs.github.io/notes/offline-first-money-app.html">
+<meta property="article:published_time" content="2026-11-28">
+<meta property="article:author" content="Mohammad Fakhrul Islam">
+<meta property="og:image" content="https://ainetic-labs.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ainetic Labs. Product and engineering studio, from idea to shipped product.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Building an offline-first money app for Bangladesh. Notes. Ainetic Labs">
+<meta name="twitter:description" content="The decisions behind Hisab, an offline expense app for Bangladesh: no server or account, money as whole poisha, one daily safe-to-spend number, file backups and Bangla digits.">
+<meta name="twitter:image" content="https://ainetic-labs.github.io/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Building an offline-first money app for Bangladesh","description":"The decisions behind Hisab, an offline expense app for Bangladesh: no server or account, money as whole poisha, one daily safe-to-spend number, file backups and Bangla digits.","datePublished":"2026-11-28","dateModified":"2026-11-28","inLanguage":"en","mainEntityOfPage":"https://ainetic-labs.github.io/notes/offline-first-money-app.html","image":"https://ainetic-labs.github.io/og-image.png","author":{"@type":"Person","name":"Mohammad Fakhrul Islam"},"publisher":{"@type":"Organization","name":"Ainetic Labs","url":"https://ainetic-labs.github.io/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Ainetic Labs, home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3.5 20.5 12 3.5l8.5 17"/><path d="M7.5 14.5h9"/><path d="M3 20.5h18" stroke-width="1.5"/></svg><span>Ainetic Labs</span></a>
+    <div class="head-actions"><a class="btn btn-primary btn-sm head-cta" href="../index.html#contact">Start a project</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="../index.html#what">What we do</a></li>
+        <li><a href="../index.html#how">How we work</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="index.html" aria-current="page">Notes</a></li>
+        <li><a href="../index.html#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Notes</a> / Building an offline-first money app for Bangladesh</p>
+    <article class="post">
+      <header class="post-head">
+        <h1>Building an offline-first money app for Bangladesh</h1>
+        <dl class="titleblock">
+          <div><dt>Sheet</dt><dd>Note</dd></div>
+          <div><dt>Scale</dt><dd>3 min read</dd></div>
+          <div><dt>Rev</dt><dd><time datetime="2026-11-28">2026-11-28</time></dd></div>
+        </dl>
+      </header>
+      <div class="post-body">
+<p>Hisab is an expense and savings app for Android and iPhone, made for how people in Bangladesh handle money. It is in testing now. This note covers the decisions that shaped it and the reasons behind each.</p>
+
+<h2>No server, no account</h2>
+<p>Hisab has no server and no sign-up. Everything the person enters stays on their phone, in a SQLite database. That choice removes a whole category of problems: no login to forget, no service that can go down, no copy of someone's finances sitting on a machine we run. It also means the app works the same with no connection as with one, which matters where mobile data is patchy or costly.</p>
+<p>The trade is that nothing is recovered for you. If the phone is lost and there is no backup, the data is gone. We deal with that below.</p>
+
+<h2>Money is whole poisha</h2>
+<p>Money is stored as whole poisha, as integers, and never as floating-point numbers. Floats cannot represent most decimal amounts exactly, so sums drift by tiny amounts that grow visible over many entries. Integers add up exactly, every time. Formatting into taka happens only at the edge, when something is shown on screen.</p>
+
+<h2>One number a day</h2>
+<p>Most budgeting apps give you a set of charts and leave you to work out what to do. Hisab gives one number: how much is safe to spend today. It is the budget, less what has been spent, less the savings target, less upcoming bills, divided by the days left.</p>
+<figure class="note-fig">
+<svg viewBox="0 0 360 250" role="img" aria-label="Diagram: the safe-to-spend formula drawn as a ledger. Budget, less spent before today, less savings target, less upcoming bills, divided by days left, gives safe to spend today." xmlns="http://www.w3.org/2000/svg">
+<rect class="fig-box" x="8" y="8" width="344" height="234"/>
+<text class="fig-m" x="20" y="30">SAFE TO SPEND TODAY</text>
+<path class="fig-line" d="M8 40h344"/>
+<text class="fig-t" x="20" y="64">Budget for the month</text>
+<text class="fig-t" x="20" y="92">less spent before today</text>
+<text class="fig-t" x="20" y="120">less savings target</text>
+<text class="fig-t" x="20" y="148">less upcoming bills</text>
+<path class="fig-hair" d="M20 70h320M20 98h320M20 126h320"/>
+<path class="fig-line" d="M20 156h320M20 161h320"/>
+<text class="fig-t" x="20" y="186">divided by days left</text>
+<path class="fig-hair" d="M20 194h320"/>
+<rect class="fig-on" x="20" y="204" width="320" height="28"/>
+<text class="fig-on-t" x="30" y="223">Safe to spend today</text>
+</svg>
+<figcaption>Figure 1. The daily number as a ledger. Spending is counted up to the end of yesterday.</figcaption>
+</figure>
+<p>One detail matters more than it looks. The number is computed from spending before today, so it stays stable all day. If it counted today's spending, it would shrink with every tea and every rickshaw fare, and the person would watch it move. Instead it holds still, and tomorrow's number reflects what happened today.</p>
+<p>When someone has overspent, the app shows "৳X over". It never shows a negative number. A negative figure reads like a failure; "over by this much" reads like information.</p>
+
+<h2>A month that starts on salary day</h2>
+<p>Many people are paid on the 25th, not the 1st. A calendar-month budget is wrong for them from the first day. In Hisab the month starts on the day the person chooses, so the budget, the days left and the daily number all follow their salary.</p>
+
+<h2>What counts as spending</h2>
+<p>Transfers between wallets, savings and loans never count as spending. Moving money from bKash to cash is not an expense, and neither is lending money to a friend. Getting these wrong would make the daily number wrong, so they are separate types of transaction from the start.</p>
+<p>Recurring bills such as rent and EMI are reserved in advance. The money is set aside before the bill is due, and the app takes care not to count it twice, once as a reservation and again when the payment is entered.</p>
+
+<h2>Backup is a file</h2>
+<p>With no server, backup has to be something the person controls. Hisab exports a file, and the person saves it wherever they like, for example to Drive or by sending it to themselves on Telegram. Restoring from a file checks that the file is valid and saves a safety copy of the current data first, so a bad restore does not destroy what was there. This is also how data moves to a new phone.</p>
+
+<h2>English and Bangla</h2>
+<p>The app works in English and Bangla. In Bangla it uses Bangla digits and Bangladeshi number grouping, so a number is written 12,34,567 and not 1,234,567. Both are small details, and both are the difference between an app that was translated and one that was made for the place.</p>
+
+<h2>The look</h2>
+<p>The design borrows from the hisab khata, the paper ledger many shopkeepers still keep. Warm paper, ruled lines, and a double rule under totals. Red appears only when the person is over budget, so when it shows up, it means something.</p>
+
+<h2>Where it stands</h2>
+<p>Hisab is in testing. There is no public release yet, and the code is private. The scenarios behind these decisions are the subject of <a href="plan-every-scenario.html">our note on planning</a>.</p>
+
+      </div>
+      <aside class="post-end" aria-labelledby="end-h">
+        <h2 id="end-h">Planning something similar?</h2>
+        <p><a class="btn btn-primary" href="mailto:mfittazim22@gmail.com?subject=Project%20enquiry%20%E2%80%94%20Ainetic%20Labs&body=What%20are%20you%20building%3A%0D%0AWho%20is%20it%20for%3A%0D%0ATimeline%3A%0D%0ABudget%20range%3A%0D%0A">Start a project</a></p>
+        <p class="small">Also in Notes</p>
+        <ul class="more-notes">
+          <li><a href="ai-models-by-task.html">How we split work between AI models to keep cost down</a></li>
+          <li><a href="plan-every-scenario.html">Why we plan every scenario before writing code</a></li>
+        </ul>
+      </aside>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="brand" style="margin-bottom:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3.5 20.5 12 3.5l8.5 17"/><path d="M7.5 14.5h9"/><path d="M3 20.5h18" stroke-width="1.5"/></svg><span>Ainetic Labs</span></p>
+      <p class="small">Product and engineering studio. Based in Bangladesh, working with clients anywhere. <span class="num">&copy; <span data-year>2026</span></span> Ainetic Labs.</p>
+    </div>
+    <div class="foot-contact"><p class="small" style="color:var(--text)">Start a project</p><p><a href="mailto:mfittazim22@gmail.com?subject=Project%20enquiry%20%E2%80%94%20Ainetic%20Labs&body=What%20are%20you%20building%3A%0D%0AWho%20is%20it%20for%3A%0D%0ATimeline%3A%0D%0ABudget%20range%3A%0D%0A">mfittazim22@gmail.com</a></p><p class="small">We reply within one working day.</p><p><a href="https://www.linkedin.com/company/110194834/" rel="noopener">LinkedIn</a></p></div>
+    <ul>
+      <li><a href="../work/coachingdesk.html">CoachingDesk</a></li>
+      <li><a href="../work/hisab.html">Hisab</a></li>
+      <li><a href="../work/orderdesk.html">OrderDesk</a></li>
+      <li><a href="index.html">Notes</a></li>
+      <li><a href="../capabilities.html">Capabilities</a></li>
+      <li><a href="../capabilities.pdf">Capabilities (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../main.js" defer></script>
+</body>
+</html>

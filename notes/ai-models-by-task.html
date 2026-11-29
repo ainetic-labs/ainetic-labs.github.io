@@ -1,0 +1,141 @@
+<!doctype html>
+<!-- Design rules adapted from unslop by Damir Sokolovsky (@heydamir), CC BY 4.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we split work between AI models to keep cost down. Notes. Ainetic Labs</title>
+<meta name="description" content="How we assign AI coding models by task: the strongest for core logic, a mid-size model for screens, the smallest for mechanical work. Plus the habits that keep sessions short and a human in the loop.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1015" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ainetic-labs.github.io/notes/ai-models-by-task.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Ainetic Labs notes" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ainetic Labs">
+<meta property="og:title" content="How we split work between AI models to keep cost down. Notes. Ainetic Labs">
+<meta property="og:description" content="How we assign AI coding models by task: the strongest for core logic, a mid-size model for screens, the smallest for mechanical work. Plus the habits that keep sessions short and a human in the loop.">
+<meta property="og:url" content="https://ainetic-labs.github.io/notes/ai-models-by-task.html">
+<meta property="article:published_time" content="2026-11-29">
+<meta property="article:author" content="Mohammad Fakhrul Islam">
+<meta property="og:image" content="https://ainetic-labs.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ainetic Labs. Product and engineering studio, from idea to shipped product.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How we split work between AI models to keep cost down. Notes. Ainetic Labs">
+<meta name="twitter:description" content="How we assign AI coding models by task: the strongest for core logic, a mid-size model for screens, the smallest for mechanical work. Plus the habits that keep sessions short and a human in the loop.">
+<meta name="twitter:image" content="https://ainetic-labs.github.io/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How we split work between AI models to keep cost down","description":"How we assign AI coding models by task: the strongest for core logic, a mid-size model for screens, the smallest for mechanical work. Plus the habits that keep sessions short and a human in the loop.","datePublished":"2026-11-29","dateModified":"2026-11-29","inLanguage":"en","mainEntityOfPage":"https://ainetic-labs.github.io/notes/ai-models-by-task.html","image":"https://ainetic-labs.github.io/og-image.png","author":{"@type":"Person","name":"Mohammad Fakhrul Islam"},"publisher":{"@type":"Organization","name":"Ainetic Labs","url":"https://ainetic-labs.github.io/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Ainetic Labs, home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3.5 20.5 12 3.5l8.5 17"/><path d="M7.5 14.5h9"/><path d="M3 20.5h18" stroke-width="1.5"/></svg><span>Ainetic Labs</span></a>
+    <div class="head-actions"><a class="btn btn-primary btn-sm head-cta" href="../index.html#contact">Start a project</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="../index.html#what">What we do</a></li>
+        <li><a href="../index.html#how">How we work</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="index.html" aria-current="page">Notes</a></li>
+        <li><a href="../index.html#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Notes</a> / How we split work between AI models to keep cost down</p>
+    <article class="post">
+      <header class="post-head">
+        <h1>How we split work between AI models to keep cost down</h1>
+        <dl class="titleblock">
+          <div><dt>Sheet</dt><dd>Note</dd></div>
+          <div><dt>Scale</dt><dd>3 min read</dd></div>
+          <div><dt>Rev</dt><dd><time datetime="2026-11-29">2026-11-29</time></dd></div>
+        </dl>
+      </header>
+      <div class="post-body">
+<p>We build with AI coding assistants. They are fast, and they are also a real cost in how we work. This note describes how we keep that cost down without lowering the quality of what we ship. It comes down to two habits: matching the model to the task, and keeping every session small.</p>
+
+<h2>Match the model to the task</h2>
+<p>The models we use differ in strength, and the stronger ones cost more per piece of work. Using the strongest model for everything is expensive. Using the smallest for everything produces errors in the places where errors hurt. So we assign by what a mistake would cost.</p>
+<figure class="note-fig">
+<svg viewBox="0 0 360 214" role="img" aria-label="Table drawn like a title block with three rows: the strongest model for money maths, budget engine, database and backup; a mid-size model for UI screens; the smallest model for seed data, translations, store text and README." xmlns="http://www.w3.org/2000/svg">
+<rect class="fig-box" x="8" y="8" width="344" height="198"/>
+<path class="fig-line" d="M128 8v198M8 38h344M8 106h344M8 140h344"/>
+<text class="fig-m" x="18" y="28">MODEL</text><text class="fig-m" x="138" y="28">TASK</text>
+<text class="fig-t" x="18" y="68">Strongest</text><text class="fig-m" x="18" y="86">core logic</text>
+<text class="fig-t" x="138" y="62">Money maths</text><text class="fig-t" x="138" y="80">Budget engine</text><text class="fig-t" x="138" y="98">Database, backup</text>
+<text class="fig-t" x="18" y="128">Mid-size</text>
+<text class="fig-t" x="138" y="128">UI screens</text>
+<text class="fig-t" x="18" y="162">Smallest</text><text class="fig-m" x="18" y="180">mechanical</text>
+<text class="fig-t" x="138" y="156">Seed data</text><text class="fig-t" x="138" y="174">Translations</text><text class="fig-t" x="138" y="192">Store text, README</text>
+</svg>
+<figcaption>Figure 1. Which model gets which work.</figcaption>
+</figure>
+<p><strong>The strongest model</strong> gets core logic, where a bug corrupts data: money maths, the budget engine, the database layer and backup. A wrong answer here does not look wrong. It produces a number that is slightly off, or a restore that quietly drops a record. We want the most capable model on that, and a human reading the result closely.</p>
+<p><strong>A mid-size model</strong> builds the user interface screens. UI work is easy to check by looking at it, and a mistake shows up on the screen quickly, so a less expensive model is enough.</p>
+<p><strong>The smallest model</strong> handles mechanical work: seed data, translations, store listing text and the README. These are tasks with clear instructions and an obvious result.</p>
+
+<h2>Keep every session small</h2>
+<p>Model choice is half of it. The other half is how much each session has to read, because reading is where a lot of the cost goes. A few rules keep that low.</p>
+<ul>
+<li><strong>One phase per session, in a fresh session.</strong> A long session drags its whole history along. A fresh one starts clean.</li>
+<li><strong>A short project brief.</strong> Each session reads a brief of under 80 lines, plus a status file with handoff notes from the last phase. It does not re-read the codebase to find out where things stand.</li>
+<li><strong>Prompts that name exact files.</strong> We say which files to open and which to change, so the model does not search for them.</li>
+<li><strong>Core logic as pure functions with unit tests.</strong> Because the tests describe what the logic does, UI work does not need to read the logic at all.</li>
+<li><strong>Small files, under 300 lines.</strong> A model that needs one function should not have to read a thousand lines to get it.</li>
+<li><strong>A commit after every phase.</strong> If a session goes badly, we revert to the last commit. We do not try to patch our way out of it.</li>
+</ul>
+<p>None of these is clever. Together they mean each session starts with a small, accurate picture of the project and a narrow job.</p>
+
+<h2>A person reviews every phase</h2>
+<p>Cheaper models and shorter sessions only work if someone checks the output. The founder reviews each phase, runs it and corrects what is wrong. This is the part we do not hand off.</p>
+<p>The corrections are specific. Bangla wording that was grammatical but not how people actually say it. Status labels that were technically correct and confusing on the screen. A colour-contrast bug that made text hard to read, which no test of the logic could have found. A model can produce all of these, and none of them is obvious from the code alone.</p>
+<p>This is also why we split by task. The strongest model's work gets the closest reading, because that is where errors are least visible. The mid-size and smallest models' work gets checked too, but a mistake there is easier to spot and cheaper to fix.</p>
+
+<h2>What this means for a client</h2>
+<p>You do not need to care which model wrote which file. What you get from this arrangement is a cost that stays predictable, because each phase is a bounded piece of work, and a result that has been read by a person who is accountable for it.</p>
+<p>If you want to see how the phases come about in the first place, <a href="plan-every-scenario.html">our note on planning scenarios</a> describes it.</p>
+
+      </div>
+      <aside class="post-end" aria-labelledby="end-h">
+        <h2 id="end-h">Planning something similar?</h2>
+        <p><a class="btn btn-primary" href="mailto:mfittazim22@gmail.com?subject=Project%20enquiry%20%E2%80%94%20Ainetic%20Labs&body=What%20are%20you%20building%3A%0D%0AWho%20is%20it%20for%3A%0D%0ATimeline%3A%0D%0ABudget%20range%3A%0D%0A">Start a project</a></p>
+        <p class="small">Also in Notes</p>
+        <ul class="more-notes">
+          <li><a href="offline-first-money-app.html">Building an offline-first money app for Bangladesh</a></li>
+          <li><a href="plan-every-scenario.html">Why we plan every scenario before writing code</a></li>
+        </ul>
+      </aside>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="brand" style="margin-bottom:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3.5 20.5 12 3.5l8.5 17"/><path d="M7.5 14.5h9"/><path d="M3 20.5h18" stroke-width="1.5"/></svg><span>Ainetic Labs</span></p>
+      <p class="small">Product and engineering studio. Based in Bangladesh, working with clients anywhere. <span class="num">&copy; <span data-year>2026</span></span> Ainetic Labs.</p>
+    </div>
+    <div class="foot-contact"><p class="small" style="color:var(--text)">Start a project</p><p><a href="mailto:mfittazim22@gmail.com?subject=Project%20enquiry%20%E2%80%94%20Ainetic%20Labs&body=What%20are%20you%20building%3A%0D%0AWho%20is%20it%20for%3A%0D%0ATimeline%3A%0D%0ABudget%20range%3A%0D%0A">mfittazim22@gmail.com</a></p><p class="small">We reply within one working day.</p><p><a href="https://www.linkedin.com/company/110194834/" rel="noopener">LinkedIn</a></p></div>
+    <ul>
+      <li><a href="../work/coachingdesk.html">CoachingDesk</a></li>
+      <li><a href="../work/hisab.html">Hisab</a></li>
+      <li><a href="../work/orderdesk.html">OrderDesk</a></li>
+      <li><a href="index.html">Notes</a></li>
+      <li><a href="../capabilities.html">Capabilities</a></li>
+      <li><a href="../capabilities.pdf">Capabilities (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../main.js" defer></script>
+</body>
+</html>
